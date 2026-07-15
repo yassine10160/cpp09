@@ -6,7 +6,7 @@
 /*   By: yassinefahfouhi <yassinefahfouhi@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 13:48:38 by yafahfou          #+#    #+#             */
-/*   Updated: 2026/07/15 13:06:38 by yassinefahf      ###   ########.fr       */
+/*   Updated: 2026/07/15 13:15:12 by yassinefahf      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,12 @@ void BitcoinExchange::parseInputFile(char *filename)
         if (pos == std::string::npos)
             std::cout<<"Error: bad input"<<std::endl;
         else
-            isValidDate(line.substr(0, pos));
+        {
+            std::string date = line.substr(0, pos);
+            std::string amount = line.substr(pos + 1);
+            if (isValidDate(date) && isValidAmount(amount))
+                exchange(date, std::atof(amount.c_str()));
+        }
     }
 
 }
@@ -75,7 +80,10 @@ bool BitcoinExchange::isValidDate(std::string date)
         std::cout<<"year: "<<year<<std::endl;
     }
     else
-        throw BitcoinExchange::FileErrorException("Bad input");
+    {
+        std::cout<<"Error: bad input"<<std::endl;
+        return false;
+    }
     return true;
 }
 void BitcoinExchange::parseData(const std::string &filename)

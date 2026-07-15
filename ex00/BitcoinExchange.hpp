@@ -6,7 +6,7 @@
 /*   By: yassinefahfouhi <yassinefahfouhi@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/29 11:59:05 by yafahfou          #+#    #+#             */
-/*   Updated: 2026/07/13 15:42:39 by yassinefahf      ###   ########.fr       */
+/*   Updated: 2026/07/15 13:10:00 by yassinefahf      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ class BitcoinExchange
         BitcoinExchange &operator=(const BitcoinExchange &other);
         void    exchange(const std::string& date, double amount);
         static bool isValidDate(std::string date);
+        static bool isValidAmount(std::string date);
 
         class FileErrorException : public std::exception
         {
