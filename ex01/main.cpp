@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yassinefahfouhi <yassinefahfouhi@studen    +#+  +:+       +#+        */
+/*   By: yafahfou <yafahfou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 16:14:32 by yassinefahf       #+#    #+#             */
-/*   Updated: 2026/07/19 16:30:49 by yassinefahf      ###   ########.fr       */
+/*   Updated: 2026/07/20 11:54:32 by yafahfou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int main(int ac, char **av)
 	{
 		try
 		{
-			Rpn(av[1]);
+			Rpn test(av[1]);
 		}
 		catch(const std::exception& e)
 		{

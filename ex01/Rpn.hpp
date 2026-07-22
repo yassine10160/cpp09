@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rpn.hpp                                            :+:      :+:    :+:   */
+/*   Rpn.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yassinefahfouhi <yassinefahfouhi@studen    +#+  +:+       +#+        */
+/*   By: yafahfou <yafahfou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 16:01:48 by yassinefahf       #+#    #+#             */
-/*   Updated: 2026/07/19 16:40:28 by yassinefahf      ###   ########.fr       */
+/*   Updated: 2026/07/20 14:01:17 by yafahfou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include <iostream>
 #include <sstream>
+#include <stack>
 
 class Rpn
 {
@@ -25,6 +26,7 @@ class Rpn
 		Rpn(char *line);
 		Rpn(const Rpn &other);
 		Rpn &operator=(const Rpn &other);
+		bool isValidInput(const std::string &input);
 		~Rpn();
 
 		class ParseErrorException : public std::exception
@@ -34,8 +36,8 @@ class Rpn
 			public:
 				ParseErrorException(std::string message): _message(message) {};
 				virtual ~ParseErrorException() throw () {};
-				const char *what() throw() {return _message.c_str();};
-		}
+				const char *what() const throw() {return _message.c_str();};
+		};
 };
 
 #endif
